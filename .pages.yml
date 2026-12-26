@@ -1,0 +1,168 @@
+
+media:
+  - name: consultants
+    label: تصاویر مشاوران
+    input: public/images/consultants
+    output: /images/consultants
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+
+  - name: courses
+    label: تصاویر دوره‌ها
+    input: public/images/courses
+    output: /images/courses
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+
+  - name: articles
+    label: تصاویر مقالات
+    input: public/images/articles
+    output: /images/articles
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+
+content:
+  - name: consultants
+    label: مشاوران
+    type: collection
+    path: src/content/consultants
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: name
+      sort: sortOrder
+      order: asc
+    fields:
+      - name: name
+        label: نام و نام خانوادگی
+        type: string
+
+      - name: image
+        label: تصویر مشاور
+        type: image
+        options:
+          media: consultants
+
+      - name: title
+        label: عنوان تخصصی
+        type: string
+
+      - name: degree
+        label: مدرک تحصیلی
+        type: string
+
+      - name: specialties
+        label: حوزه‌های تخصص
+        type: text
+
+      - name: bio
+        label: معرفی کوتاه
+        type: text
+
+      - name: experience
+        label: سوابق و توضیحات کامل
+        type: text
+
+      - name: sortOrder
+        label: ترتیب نمایش
+        type: number
+
+
+
+  - name: courses
+    label: دوره‌ها
+    type: collection
+    path: src/content/courses
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: name
+      sort: sortOrder
+      order: asc
+    fields:
+      - name: name
+        label: نام دوره
+        type: string
+      - name: image
+        label: تصویر دوره
+        type: image
+        options:
+          media: courses
+      - name: instructor
+        label: نام مدرس
+        type: string
+      - name: instructorBio
+        label: توضیحات مدرس
+        type: text
+      - name: topics
+        label: سرفصل‌ها
+        type: text
+      - name: location
+        label: مکان برگزاری
+        type: string
+      - name: schedule
+        label: تاریخ برگزاری
+        type: text
+      - name: duration
+        label: مدت برگزاری
+        type: string
+      - name: description
+        label: توضیحات دوره
+        type: text
+      - name: cost
+        label: هزینه
+        type: string
+      - name: registration
+        label: نحوه ثبت‌نام
+        type: text
+      - name: sortOrder
+        label: ترتیب نمایش
+        type: number
+
+
+
+
+  - name: articles
+    label: مقالات
+    type: collection
+    path: src/content/articles
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: title
+      sort: title
+      order: asc
+    fields:
+      - name: title
+        label: عنوان مقاله
+        type: string
+
+      - name: publishDate
+        label: تاریخ انتشار
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+
+      - name: image
+        label: تصویر شاخص
+        type: image
+        options:
+          media: articles
+
+      - name: summary
+        label: خلاصه مقاله
+        type: text
+
+      - name: content
+        label: متن کامل مقاله
+        type: text
