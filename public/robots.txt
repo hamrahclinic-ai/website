@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://s-a-moeini.github.io/hamrah-counseling/sitemap-index.xml
+Sitemap: https://hamrah-clinic.ir/sitemap-index.xml
